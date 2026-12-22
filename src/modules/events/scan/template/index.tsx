@@ -121,6 +121,8 @@ const ScanTemplate = () => {
   const [isResultModalOpen, setIsResultModalOpen] = useState(false);
   const [isNoEventsModalOpen, setIsNoEventsModalOpen] = useState(false);
   const [loadEventsFailed, setLoadEventsFailed] = useState(false);
+  const [requestedEventUnavailable, setRequestedEventUnavailable] =
+    useState(false);
   const [isScanCooldown, setIsScanCooldown] = useState(false);
   const [scanResult, setScanResult] = useState<ScanResultModalData | null>(
     null,
@@ -187,6 +189,7 @@ const ScanTemplate = () => {
   useEffect(() => {
     const loadEvents = async () => {
       setLoadEventsFailed(false);
+      setRequestedEventUnavailable(false);
       const result = await fetchManagedEvents();
 
       if (!result.ok) {
@@ -245,10 +248,18 @@ const ScanTemplate = () => {
       }
 
       setEvents(allEvents);
-      setIsNoEventsModalOpen(allEvents.length === 0);
       const requestedEventExists =
         requestedEventId &&
         allEvents.some((event) => event.id === requestedEventId);
+
+      if (requestedEventId && !requestedEventExists) {
+        setRequestedEventUnavailable(true);
+        setIsNoEventsModalOpen(true);
+        setSelectedEventId((prev) => prev || "");
+        return;
+      }
+
+      setIsNoEventsModalOpen(allEvents.length === 0);
       setSelectedEventId(
         (prev) =>
           prev ||
@@ -325,9 +336,10 @@ const ScanTemplate = () => {
   const selectedEvent = useMemo(
     () =>
       events.find((event) => event.id === selectedEventId) ??
-      events[0] ??
-      emptySelectedEvent,
-    [emptySelectedEvent, events, selectedEventId],
+      (events.length > 0
+        ? { ...emptySelectedEvent, name: t("infoPanel.selectEvent") }
+        : emptySelectedEvent),
+    [emptySelectedEvent, events, selectedEventId, t],
   );
 
   const handleScan = async (text: string) => {
@@ -532,7 +544,9 @@ const ScanTemplate = () => {
         message={
           loadEventsFailed
             ? t("noActiveEventsModal.loadEventsFailedMessage")
-            : undefined
+            : requestedEventUnavailable
+              ? t("noActiveEventsModal.requestedEventUnavailableMessage")
+              : undefined
         }
         onCancel={() => setIsNoEventsModalOpen(false)}
         onConfirm={() => {

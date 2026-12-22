@@ -201,6 +201,7 @@
       "title": "Alert",
       "message": "You don't have any active events right now.",
       "loadEventsFailedMessage": "Unable to load your events right now. Please try again.",
+      "requestedEventUnavailableMessage": "The event from this link can't be scanned right now. It may not have started, may have ended, or you may not have permission to scan it. Please choose an event.",
       "cancel": "Cancel",
       "confirm": "OK"
     },
