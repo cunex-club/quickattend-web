@@ -1,3 +1,10 @@
+# [1.0.0-dev.31](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.30...v1.0.0-dev.31) (2026-12-22)
+
+
+### Bug Fixes
+
+* show the event-not-active message when scanning outside the event time ([28baca3](https://github.com/cunex-club/quickattend-web/commit/28baca3cc5a6b2a3a509ef5773fbe2a37c4c863d))
+
 # [1.0.0-dev.30](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.29...v1.0.0-dev.30) (2026-08-23)
 
 
