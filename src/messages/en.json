@@ -176,6 +176,7 @@
       "defaultError": "Registration could not be completed right now.",
       "permissionError": "You are not authorized to register for this event.",
       "eventNotFoundError": "This event could not be found.",
+      "eventNotActiveError": "This event has not started or has already ended. Scanning is only available during the event.",
       "scannerNoPermissionError": "You don't have permission to scan for this event.",
       "invalidQrError": "Invalid QR code.",
       "serverErrorWithDetail": "Something went wrong: {message}",

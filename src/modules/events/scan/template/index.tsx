@@ -147,6 +147,8 @@ const ScanTemplate = () => {
         return t("resultPanel.scannerNoPermissionError");
       case "EVENT_NOT_FOUND":
         return t("resultPanel.eventNotFoundError");
+      case "EVENT_NOT_ACTIVE":
+        return t("resultPanel.eventNotActiveError");
       case "INVALID_QR":
         return t("resultPanel.invalidQrError");
     }
