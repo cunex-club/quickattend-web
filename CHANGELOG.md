@@ -1,3 +1,10 @@
+# [1.0.0-dev.32](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.31...v1.0.0-dev.32) (2026-12-22)
+
+
+### Bug Fixes
+
+* stop falling back to another event when the requested one cannot be scanned ([04f8a33](https://github.com/cunex-club/quickattend-web/commit/04f8a3331833177f20e0dd98f6b31dad0ab6b523))
+
 # [1.0.0-dev.31](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.30...v1.0.0-dev.31) (2026-12-22)
 
 
