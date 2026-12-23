@@ -61,9 +61,13 @@ type ScanResultModalProps = {
 const ScanResultModal = ({
   open,
   onOpenChange,
-  result,
+  result: currentResult,
 }: ScanResultModalProps) => {
   const t = useTranslations("Scan");
+  const [result, setResult] = useState(currentResult);
+  if (currentResult && currentResult !== result) {
+    setResult(currentResult);
+  }
   const [note, setNote] = useState("");
   const [imageError, setImageError] = useState(false);
   const [isSaving, setIsSaving] = useState(false);

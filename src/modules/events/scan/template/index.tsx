@@ -118,7 +118,6 @@ const ScanTemplate = () => {
   );
   const [totalParticipants, setTotalParticipants] = useState(0);
   const [isSubmittingScan, setIsSubmittingScan] = useState(false);
-  const [isResultModalOpen, setIsResultModalOpen] = useState(false);
   const [isNoEventsModalOpen, setIsNoEventsModalOpen] = useState(false);
   const [loadEventsFailed, setLoadEventsFailed] = useState(false);
   const [requestedEventUnavailable, setRequestedEventUnavailable] =
@@ -127,6 +126,7 @@ const ScanTemplate = () => {
   const [scanResult, setScanResult] = useState<ScanResultModalData | null>(
     null,
   );
+  const isResultModalOpen = isCompactLayout && !!scanResult;
   const isScanLockedRef = useRef(false);
   const scanCooldownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
@@ -295,7 +295,6 @@ const ScanTemplate = () => {
 
   useEffect(() => {
     setScanResult(null);
-    setIsResultModalOpen(false);
 
     if (!selectedEventId) {
       setRecentParticipants([]);
@@ -348,7 +347,7 @@ const ScanTemplate = () => {
       isScanLockedRef.current ||
       isSubmittingScan ||
       isScanCooldown ||
-      (isCompactLayout && isResultModalOpen)
+      isResultModalOpen
     ) {
       return;
     }
@@ -372,9 +371,6 @@ const ScanTemplate = () => {
         setScanResult(
           buildFailedScanResult(getFailedScanMessage(result.error)),
         );
-        if (isCompactLayout) {
-          setIsResultModalOpen(true);
-        }
         return;
       }
 
@@ -382,9 +378,6 @@ const ScanTemplate = () => {
 
       if (!res.data) {
         setScanResult(buildFailedScanResult(t("resultPanel.defaultError")));
-        if (isCompactLayout) {
-          setIsResultModalOpen(true);
-        }
         console.error(t("errors.missingParticipantData"));
         return;
       }
@@ -425,9 +418,6 @@ const ScanTemplate = () => {
       }
 
       setScanResult(modalData);
-      if (isCompactLayout) {
-        setIsResultModalOpen(true);
-      }
 
       const selectedEventResult = await fetchEventById(selectedEventId);
       if (selectedEventResult.ok) {
@@ -441,9 +431,6 @@ const ScanTemplate = () => {
     } catch (error) {
       console.error(t("errors.unexpectedScanError"));
       setScanResult(buildFailedScanResult(t("resultPanel.defaultError")));
-      if (isCompactLayout) {
-        setIsResultModalOpen(true);
-      }
       console.error(t("errors.failedToSubmitScan"), error);
     } finally {
       setIsSubmittingScan(false);
@@ -534,8 +521,10 @@ const ScanTemplate = () => {
       </div>
 
       <ScanResultModal
-        open={isCompactLayout && isResultModalOpen}
-        onOpenChange={setIsResultModalOpen}
+        open={isResultModalOpen}
+        onOpenChange={(open) => {
+          if (!open) setScanResult(null);
+        }}
         result={scanResult}
       />
 
