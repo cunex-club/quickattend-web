@@ -1,3 +1,11 @@
+# [1.0.0-dev.33](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.32...v1.0.0-dev.33) (2026-12-23)
+
+
+### Bug Fixes
+
+* missing scan results on narrow screens ([0299b3a](https://github.com/cunex-club/quickattend-web/commit/0299b3ad77e2246c87510e00d3f2cad57c67f114))
+* send users to login when the session is rejected ([99e2452](https://github.com/cunex-club/quickattend-web/commit/99e24521e94006c2ce2c7db3f6c5ed38a1cdb684))
+
 # [1.0.0-dev.32](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.31...v1.0.0-dev.32) (2026-12-22)
 
 
