@@ -1,6 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 
 import {
   APIRequestError,
@@ -14,6 +15,7 @@ import {
   type RecentParticipantsAPIResponse,
 } from "@services/events";
 import type { APIResponse } from "@customTypes/events";
+import { logout } from "@services/auth.actions";
 
 const API_HOST = process.env.NEXT_PUBLIC_API_HOST;
 const JWT_COOKIE_NAME = "jwt";
@@ -48,6 +50,9 @@ async function parseErrorBody(
   fallbackCode: string,
   fallbackMessage: string,
 ): Promise<APIErrorData> {
+  if (res.status === 401) {
+    await logout();
+  }
   try {
     const body = (await res.json()) as APIResponse<null>;
     if (body.error) return body.error;
@@ -60,11 +65,15 @@ async function parseErrorBody(
 // Normalizes a thrown error (auth failure, network error, timeout) into the
 // same APIErrorData shape used for non-ok HTTP responses, so callers only
 // ever have to handle one error shape.
-function toCaughtErrorResult(
+async function toCaughtErrorResult(
   err: unknown,
   timeoutCode: string,
   unexpectedCode: string,
-): { ok: false; error: APIErrorData } {
+): Promise<{ ok: false; error: APIErrorData }> {
+  unstable_rethrow(err);
+  if (err instanceof APIRequestError && err.status === 401) {
+    await logout();
+  }
   if (err instanceof APIRequestError) {
     return {
       ok: false,
