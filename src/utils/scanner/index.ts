@@ -50,6 +50,7 @@ const isScanLoopError = (error: ZXingDecodeError): boolean => {
 export class ZXingScanner {
   private reader: BrowserMultiFormatReader | null = null;
   private controls: IScannerControls | null = null;
+  private generation = 0;
 
   async start({
     videoElement,
@@ -67,8 +68,13 @@ export class ZXingScanner {
     if (this.controls) {
       this.stop();
     }
+    const generation = ++this.generation;
+    const isCancelled = () => generation !== this.generation;
 
     const { BrowserMultiFormatReader } = await import("@zxing/browser");
+    if (isCancelled()) {
+      return;
+    }
 
     const reader = new BrowserMultiFormatReader(undefined, {
       delayBetweenScanAttempts,
@@ -83,6 +89,11 @@ export class ZXingScanner {
       deviceId,
       videoElement,
       (result, error, loopControls) => {
+        if (isCancelled()) {
+          loopControls.stop();
+          return;
+        }
+
         if (result) {
           onDecode({
             text: result.getText(),
@@ -104,11 +115,17 @@ export class ZXingScanner {
       },
     );
 
+    if (isCancelled()) {
+      controls.stop();
+      return;
+    }
+
     this.reader = reader;
     this.controls = controls;
   }
 
   stop(): void {
+    this.generation += 1;
     this.controls?.stop();
     this.controls = null;
     this.reader = null;
