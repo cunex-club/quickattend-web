@@ -44,6 +44,7 @@ import EditEventDelete from "../components/edit-event-delete";
 import { DEFAULT_CENTER } from "@modules/events/create/components/map-selection";
 import EventDetailSkeleton from "@modules/events/event-id/components/event-detail-skeleton";
 import { isSafeExternalUrl } from "@utils/url";
+import { eventSaveErrorKey } from "@utils/eventSaveError";
 
 export const SideTabType = {
   NAVIGATE: "navigate",
@@ -207,7 +208,11 @@ const EventEditTemplate = () => {
     setIsSaving(false);
 
     if (!result.ok) {
-      alert(result.error.message || tEditEvent("updateFailed"));
+      console.error(
+        `Failed to update event [${result.error.code}]: ${result.error.message}`,
+      );
+      const errorKey = eventSaveErrorKey(result.error);
+      alert(tEditEvent(errorKey ?? "updateFailed"));
       return false;
     }
 
