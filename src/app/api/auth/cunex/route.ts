@@ -21,7 +21,7 @@ function redirectToLoginWithError(
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get("token")?.trim();
   const locale =
-    request.nextUrl.searchParams.get("locale") === "th" ? "th" : "en";
+    request.nextUrl.searchParams.get("locale") === "en" ? "en" : "th";
   const backendApiBase = process.env.BACKEND_PROXY_URL
     ? `${process.env.BACKEND_PROXY_URL.replace(/\/$/, "")}/api`
     : (process.env.NEXT_PUBLIC_API_HOST ??
