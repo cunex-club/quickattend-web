@@ -35,6 +35,8 @@ export function useEventDashboardData(
     dashboardData: data?.eventDashboardData ?? null,
     loading,
     error: error?.message ?? null,
-    refetch,
+    refetch: () => {
+      refetch().catch(() => {});
+    },
   };
 }
