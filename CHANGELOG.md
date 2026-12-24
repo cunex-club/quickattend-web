@@ -1,3 +1,10 @@
+# [1.0.0-dev.38](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.37...v1.0.0-dev.38) (2026-12-24)
+
+
+### Bug Fixes
+
+* show scan participants panel on desktop screens ([8e9ce3b](https://github.com/cunex-club/quickattend-web/commit/8e9ce3b5bb9d56418bdca8fe8c4d5ad18504f8d4))
+
 # [1.0.0-dev.37](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.36...v1.0.0-dev.37) (2026-12-24)
 
 
