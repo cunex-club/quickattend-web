@@ -1,3 +1,10 @@
+# [1.0.0-dev.34](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.33...v1.0.0-dev.34) (2026-12-24)
+
+
+### Bug Fixes
+
+* show translated messages when saving an event fails ([a7b885e](https://github.com/cunex-club/quickattend-web/commit/a7b885e983087e1289e945af73d502cb594cb600))
+
 # [1.0.0-dev.33](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.32...v1.0.0-dev.33) (2026-12-23)
 
 
