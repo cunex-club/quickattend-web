@@ -1,3 +1,10 @@
+# [1.0.0-dev.37](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.36...v1.0.0-dev.37) (2026-12-24)
+
+
+### Bug Fixes
+
+* default to Thai ([bdc3545](https://github.com/cunex-club/quickattend-web/commit/bdc35454000807c8c9f09d97603d2134a6235846))
+
 # [1.0.0-dev.36](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.35...v1.0.0-dev.36) (2026-12-24)
 
 
