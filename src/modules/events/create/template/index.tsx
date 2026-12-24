@@ -33,6 +33,7 @@ import { DEFAULT_CENTER } from "../components/map-selection";
 import { createEvent } from "@services/events.actions";
 import { buildCreateEventReq } from "../mappers";
 import { isSafeExternalUrl } from "@utils/url";
+import { eventSaveErrorKey } from "@utils/eventSaveError";
 import {
   AttendanceType,
   CardPreviewType,
@@ -147,7 +148,11 @@ const EventCreateTemplate = () => {
     setIsSubmitting(false);
 
     if (!result.ok) {
-      alert(result.error.message || tCreateEvent("createFailed"));
+      console.error(
+        `Failed to create event [${result.error.code}]: ${result.error.message}`,
+      );
+      const errorKey = eventSaveErrorKey(result.error);
+      alert(tCreateEvent(errorKey ?? "createFailed"));
       return;
     }
 
