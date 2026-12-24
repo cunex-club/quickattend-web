@@ -133,9 +133,7 @@
 
   "Scan": {
     "page": {
-      "emptyEventName": "ไม่มีกิจกรรม",
-      "loading": "กำลังโหลด...",
-      "scanning": "กำลังสแกน..."
+      "emptyEventName": "ไม่มีกิจกรรม"
     },
     "cameraPanel": {
       "goToEvents": "ไปหน้ากิจกรรม",
