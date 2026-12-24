@@ -18,7 +18,7 @@ import type { Participant, ScanEvent } from "@modules/events/scan/constants";
 import {
   useIsMobile,
   useIsTablet,
-  useIsDesktop2xl,
+  useIsDesktopPointer,
 } from "@assets/hooks/use-mobile";
 import { useRouter } from "@i18n/navigation";
 import type { APIErrorData } from "@services/events";
@@ -100,7 +100,7 @@ const ScanTemplate = () => {
   const t = useTranslations("Scan");
   const isMobile = useIsMobile();
   const isTablet = useIsTablet();
-  const isDesktop2xl = useIsDesktop2xl();
+  const isDesktopPointer = useIsDesktopPointer();
   // The "mobile" CSS layout (camera-only, no inline result panel) is shown
   // below the `lg` breakpoint (1024px), which spans both the isMobile
   // (<768px) and isTablet (768-1023px) hook ranges. Gating the result modal
@@ -441,14 +441,13 @@ const ScanTemplate = () => {
 
   return (
     <div className="min-h-screen w-full lg:bg-neutral-200">
-      {/* ── Desktop / laptop (2xl+, ≥1536px): Info panel (with live camera) + Participants stats ── */}
-      <div className="hidden 2xl:grid 2xl:grid-cols-[0.8fr_1.2fr] 2xl:gap-6 2xl:p-8 2xl:min-h-screen">
+      <div className="hidden desk:grid desk:grid-cols-[0.8fr_1.2fr] desk:gap-6 desk:p-8 desk:min-h-screen">
         <ScanInfoPanel
           events={events}
           selectedEvent={selectedEvent}
           onEventChange={setSelectedEventId}
           cameraSlot={
-            selectedEventId && isDesktop2xl ? (
+            selectedEventId && isDesktopPointer ? (
               <ScanCameraPanel
                 paused={isSubmittingScan || isResultModalOpen || isScanCooldown}
                 isSubmitting={isSubmittingScan}
@@ -464,19 +463,19 @@ const ScanTemplate = () => {
           <ScanResultPanel
             result={scanResult}
             onBackToScan={() => setScanResult(null)}
-            className="2xl:min-h-0"
+            className="desk:min-h-0"
           />
         ) : (
           <ScanParticipantsPanel
             participants={recentParticipants}
             totalCount={totalParticipants}
-            className="2xl:min-h-0"
+            className="desk:min-h-0"
           />
         )}
       </div>
 
-      {/* ── Tablet / iPad landscape (lg–2xl, 1024–1535px): Info panel + Camera/Result, side by side ── */}
-      <div className="hidden lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-6 lg:p-8 lg:min-h-screen 2xl:hidden">
+      {/* ── Tablet / iPad landscape, and narrow desktops (≥1024px): Info panel + Camera/Result, side by side ── */}
+      <div className="hidden lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-6 lg:p-8 lg:min-h-screen desk:hidden">
         <ScanInfoPanel
           events={events}
           selectedEvent={selectedEvent}
@@ -488,7 +487,7 @@ const ScanTemplate = () => {
             onBackToScan={() => setScanResult(null)}
             className="min-h-0"
           />
-        ) : selectedEventId && !isCompactLayout && !isDesktop2xl ? (
+        ) : selectedEventId && !isCompactLayout && !isDesktopPointer ? (
           <ScanCameraPanel
             paused={isSubmittingScan || isResultModalOpen || isScanCooldown}
             isSubmitting={isSubmittingScan}
