@@ -1,3 +1,10 @@
+# [1.0.0-dev.36](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.35...v1.0.0-dev.36) (2026-12-24)
+
+
+### Bug Fixes
+
+* redirect to login when dashboard gets 401 ([f2f908e](https://github.com/cunex-club/quickattend-web/commit/f2f908ef99ccf0e0ef9ba2e5d0bdf2422b925386))
+
 # [1.0.0-dev.35](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.34...v1.0.0-dev.35) (2026-12-24)
 
 
