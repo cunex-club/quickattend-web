@@ -5,6 +5,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant desk (@media (min-width: 1280px) and (pointer: fine));
 
 @theme {
   --breakpoint-xs: 425px;

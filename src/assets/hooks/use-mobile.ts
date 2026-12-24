@@ -97,6 +97,26 @@ export function useIsDesktop() {
   return !!isDesktop;
 }
 
+export function useIsDesktopPointer() {
+  const [isDesktopPointer, setIsDesktopPointer] = React.useState<
+    boolean | undefined
+  >(undefined);
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(
+      `(min-width: ${BREAKPOINTS.XL}px) and (pointer: fine)`,
+    );
+    const onChange = () => {
+      setIsDesktopPointer(mql.matches);
+    };
+    mql.addEventListener("change", onChange);
+    setIsDesktopPointer(mql.matches);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return !!isDesktopPointer;
+}
+
 // Hook to detect if viewport is 2xl desktop (>= 1536px / 2xl breakpoint)
 export function useIsDesktop2xl() {
   const [isDesktop2xl, setIsDesktop2xl] = React.useState<boolean | undefined>(
