@@ -1,3 +1,10 @@
+# [1.0.0-dev.35](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.34...v1.0.0-dev.35) (2026-12-24)
+
+
+### Bug Fixes
+
+* make the dashboard retry button reload data ([6f2d750](https://github.com/cunex-club/quickattend-web/commit/6f2d750b8a0d8093c04fd22230cbd74d61b601b0))
+
 # [1.0.0-dev.34](https://github.com/cunex-club/quickattend-web/compare/v1.0.0-dev.33...v1.0.0-dev.34) (2026-12-24)
 
 
